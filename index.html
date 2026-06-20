@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario, Yolanda</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            /* Fondo con movimiento suave de colores (Nebulosa animada) */
+            background: linear-gradient(125deg, #050b14, #101f35, #1a0b2e, #050b14);
+            background-size: 400% 400%;
+            animation: gradientMovement 15s ease infinite;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        /* Animación del movimiento del fondo */
+        @keyframes gradientMovement {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Contenedor de estrellas */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.7); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Tarjeta principal */
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 45px 35px;
+            width: 90%;
+            max-width: 550px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            z-index: 2;
+            animation: cardEntrance 1.8s ease-out;
+        }
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hearts {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #ff5c7a;
+            animation: heartbeat 1.6s infinite ease-in-out;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #ff4d6d;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+            font-weight: 700;
+        }
+        .sub-title {
+            font-size: 1.4rem;
+            color: #fff0f3;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        .dedication {
+            font-size: 1.6rem;
+            color: #ffb3c1;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        /* Bloque del Poema */
+        .poem-container {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 10px;
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+        }
+        .poem-verse {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e2d4d7;
+            margin-bottom: 12px;
+        }
+        .poem-verse:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-text {
+            font-size: 1.05rem;
+            color: #c9ada7;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Capa de estrellas dinámicas -->
+    <div class="stars" id="starField"></div>
+
+    <!-- Contenedor del Mensaje -->
+    <div class="card">
+        <div class="hearts">✨❤️✨</div>
+        <h1>¡Feliz Aniversario mi amor!</h1>
+        <div class="sub-title">Mi niña bonita</div>
+        <div class="dedication">Para: Yolanda</div>
+        
+        <!-- Poema de Amor Sincero -->
+        <div class="poem-container">
+            <p class="poem-verse">Te amo sin condiciones ni distancias,</p>
+            <p class="poem-verse">sin esperar nada a cambio de mi entrega;</p>
+            <p class="poem-verse">mi corazón encuentra su constancia</p>
+            <p class="poem-verse">en el refugio que tu alma despliega.</p>
+            <br>
+            <p class="poem-verse">Es un amor profundo, limpio y puro,</p>
+            <p class="poem-verse">que no encadena, que te cuida el vuelo;</p>
+            <p class="poem-verse">contigo el universo es más seguro</p>
+            <p class="poem-verse">y tú eres mi pedazo de este cielo.</p>
+        </div>
+
+        <p class="footer-text">Gracias por ser mi luz en cada noche y por escribir junto a mí esta hermosa historia eterna.</p>
+    </div>
+
+    <script>
+        // Generador automático de estrellas
+        function createStars() {
+            const starField = document.getElementById('starField');
+            const numberOfStars = 120; // Un poco más de estrellas para mayor profundidad
+
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 2.5 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 4 + 2;
+                const delay = Math.random() * 3;
+
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${posX}%`;
+                star.style.top = `${posY}%`;
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${delay}s`;
+
+                starField.appendChild(star);
+            }
+        }
+        createStars();
+    </script>
+</body>
+</html>
